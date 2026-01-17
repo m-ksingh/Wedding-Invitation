@@ -1,0 +1,292 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #7b1e3a, #2b0f17);
+  overflow: hidden;
+}
+
+
+/* HOME PAGE STYLES */
+.home-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top, #7b1e3a, #2b0f17);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fffaf5;
+  z-index: 9999;
+}
+
+.ganesh-img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #d4af37;
+  margin-bottom: 20px;
+}
+
+.countdown-date {
+  font-family: 'Cinzel', serif;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.countdown {
+  font-family: 'Great Vibes', cursive;
+  font-size: 60px;
+  color: #f8cdda;
+  text-shadow: 0 0 12px rgba(212,175,55,0.8);
+}
+
+
+/* BOOM ANIMATION */
+.boom-animation {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, #ffd700 0%, #ff4c4c 70%, transparent 100%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transition: all 0.5s ease-out;
+}
+.boom-animation.active {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+
+/* FALLING FLOWERS */
+.petals {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Individual petal */
+.petal {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-image: url("https://img.freepik.com/free-photo/red-rose-petals-white-background_1268-31433.jpg?semt=ais_hybrid&w=740&q=80");
+  background-size: cover;
+  opacity: 0.6;
+  pointer-events: none;
+
+  animation-name: fall, sway;
+  animation-duration: var(--fall-duration, 10s), var(--sway-duration, 4s);
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+}
+
+/* Petal fall */
+@keyframes fall {
+  0% {
+    transform: translateY(-50px) rotate(0deg);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0.9;
+  }
+}
+
+/* Petal horizontal sway */
+@keyframes sway {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(20px); }
+}
+
+/* BOOK */
+.book {
+  width: min(90%, 380px);
+  height: 520px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  perspective: 2000px;
+}
+
+/* PAGE */
+.page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-origin: left;
+  transform: rotateY(180deg);
+  transition: 1.4s;
+}
+
+.page.active {
+  transform: rotateY(0);
+}
+
+/* GLASS CARD */
+.glass {
+  width: 100%;
+  height: 100%;
+  padding: 30px;
+  border-radius: 20px;
+  background: rgba(255, 250, 245, 0.15);
+  backdrop-filter: blur(15px);
+  border: 2px solid rgba(212, 175, 55, 0.6);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+  text-align: center;
+}
+
+/* COVER TEXT */
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 40px;
+  color: #f8cdda;
+  margin-top: 250px;
+  text-shadow: 0 0 12px rgba(212,175,55,0.8);
+  letter-spacing: 1px;
+  
+}
+
+h1 span {
+  color: #d4af37;
+  margin: 0 5px;
+}
+
+.date {
+  margin-top: 20px;
+  font-size: 18px;
+  color: #fffaf5;
+  font-family: 'Cinzel', serif;
+  white-space: nowrap;
+  overflow: hidden;
+  display: inline-block;
+  padding-right: 5px;
+}
+
+
+
+/* IMAGES */
+.img {
+  width: 140px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 12px;
+  position: absolute;
+  top: 40px;
+  border: 3px solid #d4af37;
+}
+
+.img.left { left: 30px; }
+.img.right { right: 30px; }
+
+/* EVENTS */
+h2 {
+  font-family: 'Cinzel', serif;
+  color: #d4af37;
+  margin-bottom: 20px;
+}
+
+ul li {
+  list-style: none;
+  font-size: 18px;
+  margin: 15px 0;
+  color: #fffaf5;
+}
+
+/* PARENTS */
+p {
+  margin: 15px 0;
+  color: #fffaf5;
+}
+
+/* BLESSINGS – DIFFERENT COLOR & SEPARATION */
+.bless {
+  margin-top: 28px;
+  padding-top: 15px;
+  font-style: italic;
+  font-size: 18px;
+  color: #f8cdda; /* soft pink */
+  border-top: 1px solid rgba(212, 175, 55, 0.5);
+  text-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+  opacity: 1;
+}
+
+
+.welcome-text {
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  color: #fffaf5;
+  margin: 15px 0 20px;
+  line-height: 1.6;
+  font-size: 18px;
+}
+/* GOLDEN HIGHLIGHT FOR STRONG TEXT */
+.page p strong {
+  color: #d4af37;
+  font-weight: 600;
+}
+
+/* FINAL PAGE */
+
+
+/* BIG CONTACT TEXT */
+.contact-big {
+  /* margin: 18px 0; */
+  font-size: 20px;
+  color: #fffaf5;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+/* BIG THANK YOU NOTE */
+.big-thanks {
+  margin-top: 25px;
+  padding-top: 25px;
+  border-top: 2px solid rgba(212, 175, 55, 0.6);
+}
+
+.big-thanks h3 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 42px;
+  color: #f8cdda;
+  margin-bottom: 15px;
+  text-shadow: 0 0 14px rgba(212,175,55,0.8);
+}
+
+.big-thanks p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #fffaf5;
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  .img {
+    width: 120px;
+    height: 220px;
+  }
+
+  h1 {
+    font-size: 34px;
+  }
+}
