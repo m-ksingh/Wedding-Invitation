@@ -6,15 +6,24 @@ const boom = document.querySelector(".boom-animation");
 const countdownEl = document.querySelector(".countdown");
 
 // Wedding date (09-03-2026)
+const daysEl = document.getElementById("days");
+const hoursEl = document.getElementById("hours");
+const minutesEl = document.getElementById("minutes");
+const secondsEl = document.getElementById("seconds");
+
+// Wedding date (09-03-2026)
 const weddingDate = new Date("2026-03-09T00:00:00").getTime();
 
-// Update date countdown every second
 const dateTimer = setInterval(() => {
     const now = new Date().getTime();
     const distance = weddingDate - now;
 
     if (distance < 0) {
-        countdownEl.innerHTML = "💍 It's Wedding Time!";
+        clearInterval(dateTimer);
+        daysEl.innerText = "00";
+        hoursEl.innerText = "00";
+        minutesEl.innerText = "00";
+        secondsEl.innerText = "00";
         return;
     }
 
@@ -23,34 +32,41 @@ const dateTimer = setInterval(() => {
     const minutes = Math.floor((distance / (1000 * 60)) % 60);
     const seconds = Math.floor((distance / 1000) % 60);
 
-    countdownEl.innerHTML = `
-        <div>${days} <span>Days</span></div>
-        <div>${hours} <span>Hours</span></div>
-        <div>${minutes} <span>Min</span></div>
-        <div>${seconds} <span>Sec</span></div>
-    `;
+    daysEl.innerText = String(days).padStart(2, "0");
+    hoursEl.innerText = String(hours).padStart(2, "0");
+    minutesEl.innerText = String(minutes).padStart(2, "0");
+    secondsEl.innerText = String(seconds).padStart(2, "0");
 }, 1000);
 
 
+
+
 /*********************************
- * HOME PAGE DISPLAY TIME (5 sec)
+ * CONTROL: WAIT FOR USER TOUCH
  *********************************/
-setTimeout(() => {
-    // Stop date countdown
-    clearInterval(dateTimer);
+let hasUserTouched = false;
 
-    // Boom animation
-    boom.classList.add("active");
+function startAfterTouch() {
+    if (hasUserTouched) return;
+    hasUserTouched = true;
 
+    // SAME logic as before — just delayed until touch
     setTimeout(() => {
-        homePage.style.display = "none";
-        boom.style.display = "none";
+        clearInterval(dateTimer);
+        boom.classList.add("active");
 
-        // Start wedding invitation
-        startBookAnimation();
-    }, 500);
+        setTimeout(() => {
+            homePage.style.display = "none";
+            boom.style.display = "none";
 
-}, 5000);
+            startBookAnimation();
+        }, 500);
+    }, 5000);
+}
+
+// Touch or click REQUIRED
+homePage.addEventListener("click", startAfterTouch);
+homePage.addEventListener("touchstart", startAfterTouch);
 
 
 /*********************************
@@ -60,7 +76,6 @@ const pages = document.querySelectorAll(".page");
 let index = 0;
 
 function startBookAnimation() {
-    // Always start from first page
     pages.forEach(p => p.classList.remove("active"));
     index = 0;
     pages[0].classList.add("active");
@@ -72,12 +87,13 @@ function startBookAnimation() {
     }, 8000);
 }
 
-const music = document.getElementById("bg-music");
-const trigger = document.getElementById("audio-trigger");
 
+/*********************************
+ * MUSIC CONTROL (UNCHANGED)
+ *********************************/
+const music = document.getElementById("bg-music");
 music.volume = 0.7;
 
-// Start music ONLY after user interaction
 const startMusic = () => {
     if (music.paused) {
         music.play().then(() => {
@@ -88,15 +104,37 @@ const startMusic = () => {
     }
 };
 
-// Any click / touch starts music
+// Music starts on first interaction
 ["click", "touchstart"].forEach(evt => {
     document.addEventListener(evt, startMusic, { once: true });
 });
 
-// Force clean looping (prevents glitch)
+// When music ends, show blessing message
 music.addEventListener("ended", () => {
-    music.currentTime = 0;
-    music.play();
+    document.querySelectorAll(".petal").forEach(p => {
+        p.style.animationPlayState = "paused";
+    });
+
+    homePage.style.display = "flex";
+    homePage.innerHTML = `
+        <h3 class="welcome-text" style="
+            font-family: 'Cinzel', serif;
+            font-size: 26px;
+            color: #FFD700;
+            text-align: center;
+            padding: 25px;
+            line-height: 1.6;
+            text-shadow: 0 0 12px rgba(255,215,0,0.9);
+        ">
+            🙏 <strong>Thanks</strong> 🙏<br><br>
+            Please come, join us, and bless our new beginning
+<br><br>
+            <span style="font-size:20px;color:#fffaf5;">
+                from<br>
+                <strong>Chauhan Family</strong>
+            </span>
+        </h3>
+    `;
 });
 
 
